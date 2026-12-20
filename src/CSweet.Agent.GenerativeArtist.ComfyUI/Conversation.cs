@@ -217,6 +217,9 @@ public sealed partial class GenerativeArtistAgent
             if (quote.Success)
             {
                 current = current[quote.Length..].Trim();
+                if (current.StartsWith(CommercialBrief.Prefix,StringComparison.Ordinal) ||
+                    current.StartsWith(ProductPhotoBrief.Prefix,StringComparison.Ordinal))
+                    return "Review the render count in Marketing. A quote never starts a media job.";
                 if (StoryboardRequest(current)) return "Request an estimate for one shot, then multiply by the planned number of shots.";
             }
             var sequence = retained.Sequence;
@@ -226,6 +229,18 @@ public sealed partial class GenerativeArtistAgent
             if (attached.Length != retained.Attachments.Count || attached.Any(x => x.MediaAssetId is null))
                 return "Please attach an accessible image or video.";
             var project = delegation?.WorkContext?.WorkstreamId ?? input.WorkContext?.WorkstreamId ?? Guid.Empty;
+            if (current.StartsWith(CommercialBrief.Prefix,StringComparison.Ordinal))
+            {
+                var cut=CommercialBrief.Parse(current);
+                if (attached.Length!=cut.Parts.Length ||
+                    !cut.Parts.All(p=>attached.Any(a=>a.MediaAssetId==p.AssetId &&
+                        (cut.ShotId.HasValue ? IsImage(a) : a.ContentType=="video/mp4"))))
+                    return "Attach exactly the source photo or approved MP4 clips from this conversation.";
+                var created=await CommercialAsync(new(input.MessageId,CommercialBrief.Capability,default),
+                    new(project,cut),context,ct,new(chat,input.MessageId,delegation?.Id),key);
+                if (!created.Succeeded) return created.Error ?? "Check the local video editing workflow.";
+                return $"I queued the {cut.Parts.Sum(x=>x.Seconds)}-second {(cut.ShotId.HasValue ? "shot" : "cut")} for review. No audio or publication is included.";
+            }
             if (current.StartsWith(ProductPhotoBrief.Prefix, StringComparison.Ordinal))
             {
                 if (attached.Length != 1 || !IsImage(attached[0]))

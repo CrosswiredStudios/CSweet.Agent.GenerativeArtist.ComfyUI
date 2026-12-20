@@ -12,6 +12,7 @@ public sealed record MediaExport(int? Width = null, int? Height = null, string F
     int OffsetX = 0, int OffsetY = 0, string Font = "Sans", bool Shadow = true,
     bool Stabilize = false, IReadOnlyList<SubjectPoint>? SubjectPath = null)
 {
+    public int? CaptionBottomInset { get; init; }
     public MediaTitleBand? TitleBand { get; init; }
 }
 

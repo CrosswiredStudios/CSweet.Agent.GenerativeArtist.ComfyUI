@@ -14,7 +14,7 @@ public sealed partial class GenerativeArtistAgent : CSweetAgentBase
     public const string CreateCapability = "generative-art.create.v1";
     public const string ResultCapability = "generative-art.result.v1";
     public const string Id = "com.csweet.generative-artist";
-    public const string AgentVersion = "1.7.1";
+    public const string AgentVersion = "1.8.0";
 
     private static readonly JsonSerializerOptions Web = new(JsonSerializerDefaults.Web)
     {
@@ -43,6 +43,7 @@ public sealed partial class GenerativeArtistAgent : CSweetAgentBase
             {
                 WorkManagementCapabilityNames.ExecutionRun => await RunAsync(request, context, cancellationToken),
                 StoryboardCapability => await PlanBoardAsync(DeserializePayload<BoardRequest>(request.Arguments), context, cancellationToken),
+                CommercialBrief.Capability => await CommercialAsync(request,DeserializePayload<CommercialRequest>(request.Arguments),context,cancellationToken),
                 ProductPhotoBrief.Capability => await ProductAsync(request, DeserializePayload<ProductPhotoRequest>(request.Arguments), context, cancellationToken),
                 CreateCapability => await CreateAsync(request, DeserializePayload<CreateArtRequest>(request.Arguments), context, cancellationToken),
                 ResultCapability => await ReadResultAsync(DeserializePayload<ReadArtResultRequest>(request.Arguments), context, cancellationToken),
@@ -260,6 +261,8 @@ public sealed partial class GenerativeArtistAgent : CSweetAgentBase
             (control?.PreserveEdges != true || support.TryGetProperty("poseContact", out var contact) && contact.ValueKind == JsonValueKind.True) &&
             (imageTool == null || support.TryGetProperty("imageTools", out var tools) && tools.ValueKind == JsonValueKind.True) &&
             (input.Production?.Captions==null || support.TryGetProperty("timedCaptions",out var captions) && captions.ValueKind==JsonValueKind.True) &&
+            (input.Production?.Exports.Any(e=>e.CaptionBottomInset!=null)!=true ||
+                support.TryGetProperty("captionBottomInset",out var inset) && inset.ValueKind==JsonValueKind.True) &&
             (!band || support.TryGetProperty("titleBands", out var titles) && titles.ValueKind == JsonValueKind.True) &&
             (!motion || support.TryGetProperty("videoMotion",out var enabled) && enabled.ValueKind == JsonValueKind.True) &&
             (input.Production?.Local == true || !localOnly ||

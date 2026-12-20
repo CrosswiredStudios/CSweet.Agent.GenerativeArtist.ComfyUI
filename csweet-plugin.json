@@ -18,7 +18,7 @@
   },
   "id": "com.csweet.generative-artist",
   "name": "Kai Nakoa",
-  "version": "1.7.1",
+  "version": "1.8.0",
   "publisher": {
     "id": "com.csweet",
     "name": "C-Sweet"
@@ -37,6 +37,181 @@
     "maximumVersion": "2.x"
   },
   "provides": [
+    {
+      "name": "generative-art.commercial.v1",
+      "description": "Render one approved commercial shot or assemble a silent MP4 from two to four selected clips with timed captions.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "workstreamId",
+          "commercial"
+        ],
+        "properties": {
+          "workstreamId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "commercial": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "boardId",
+              "requestId",
+              "width",
+              "height",
+              "parts"
+            ],
+            "properties": {
+              "boardId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "requestId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "shotId": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uuid"
+              },
+              "width": {
+                "enum": [
+                  1280,
+                  720,
+                  1080
+                ]
+              },
+              "height": {
+                "enum": [
+                  720,
+                  1280,
+                  1080
+                ]
+              },
+              "parts": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 4,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "assetId",
+                    "seconds",
+                    "motion"
+                  ],
+                  "properties": {
+                    "assetId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "seconds": {
+                      "type": "integer",
+                      "minimum": 2,
+                      "maximum": 10
+                    },
+                    "motion": {
+                      "enum": [
+                        "still",
+                        "subtle",
+                        "balanced",
+                        "dynamic",
+                        "clip"
+                      ]
+                    },
+                    "direction": {
+                      "type": "string",
+                      "maxLength": 360
+                    },
+                    "caption": {
+                      "type": "string",
+                      "maxLength": 38
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "jobId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string"
+          },
+          "operationTypeKey": {
+            "type": "string"
+          },
+          "providerInstallationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "prompt": {
+            "type": "string"
+          },
+          "negativePrompt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "provenance": {
+            "type": "object",
+            "properties": {
+              "aiGenerated": {
+                "type": "boolean"
+              },
+              "disclosure": {
+                "type": "string"
+              },
+              "createdBy": {
+                "type": "string"
+              },
+              "agentVersion": {
+                "type": "string"
+              },
+              "operationTypeKey": {
+                "type": "string"
+              },
+              "providerInstallationId": {
+                "type": "string",
+                "format": "uuid"
+              }
+            },
+            "required": [
+              "aiGenerated",
+              "disclosure",
+              "createdBy",
+              "agentVersion",
+              "operationTypeKey",
+              "providerInstallationId"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "jobId",
+          "status",
+          "operationTypeKey",
+          "providerInstallationId",
+          "prompt",
+          "provenance"
+        ],
+        "additionalProperties": false
+      },
+      "executionTimeoutSeconds": 120,
+      "idempotency": "work-item",
+      "riskClass": "standard"
+    },
     {
       "name": "generative-art.product-photo.v1",
       "description": "Fit an original product photo locally or create one styled scene for up to four social placements.",

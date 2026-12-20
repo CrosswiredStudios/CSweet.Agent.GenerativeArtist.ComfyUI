@@ -7,7 +7,7 @@ Kai Nakoa creates and edits images and videos through connected media providers 
 | Setting | Value |
 | --- | --- |
 | Agent ID | `com.csweet.generative-artist` |
-| Agent version | `1.7.1` |
+| Agent version | `1.8.0` |
 | Role | `artist` (core artist family; also fills `game-artist` seats) |
 | Specializations | `generative-media`, `image-generation`, `video-generation`, `comfyui` |
 | Capabilities | `generative-art.create.v1`, `generative-art.result.v1`, `generative-art.storyboard.v1`, `work.execution.run` |
@@ -58,6 +58,29 @@ Select a reasoning service and model during setup. Enable generation and editing
 Message Kai directly to create a still or clip, revise a single attached image, or animate the most recent image in the chat. Kai acknowledges a queued job and posts the result in the same conversation. Delegated work also reports progress and the final outcome. Project tasks release their lease while waiting and return media references as evidence after completion.
 
 Use a Headquarters build with conversation media origins, completion events and runtime media waits. The optional live harness uses KAI_LIVE=1, CSWEET_TEST_MODEL_URL and CSWEET_TEST_MODEL_MODEL for the four Chat_restarts_and_delivers_once cases.
+
+## Commercials in 1.8.0
+
+In Marketing, choose **Content**, then **Create commercial**. A saved campaign, an
+approved commercial artist and video editing are required. Start with a product
+photo. The first photo fills the board. Each shot can use a different reference.
+Save and approve the board. Review the exact brief for each shot before sending.
+Subtle, balanced and dynamic shots use one local image-to-video generation each.
+A still shot uses local finishing. The end card always holds the selected photo.
+Use approved artwork with a logo already in place if needed.
+
+The `generative-art.commercial.v1` capability accepts `CommercialRequest` with a
+project scope and a validated `CommercialBrief`. The Marketing chat path uses the
+same brief with attached sources verified against the direct conversation. A shot
+has one photo and a shot ID. A cut has no shot ID and uses two to four distinct
+MP4s ordered by the brief. Source IDs alone never authorize access. Only local
+video processing is requested. Timed text is added at assembly and requires
+caption and inset support. A separate educational storyboard capability remains
+available to existing callers.
+
+The editor produces silent 24 fps MP4s with straight cuts. Use 1280 x 720,
+720 x 1280 or 1080 x 1080 with two to ten seconds per shot. Script notes
+remain private. Voiceover, music and automatic posting are outside this flow.
 
 ## Product photography and social layouts in 1.7.0
 
@@ -277,7 +300,7 @@ dotnet run --project src/CSweet.Agent.GenerativeArtist.ComfyUI -- --self-test
 ```
 
 The tests and self-test run in memory without C-Sweet credentials. They need `CSweet.Agent.SDK`
-5.55.0 from the configured NuGet feed.
+5.66.0 from the configured NuGet feed.
 
 ## Install
 
