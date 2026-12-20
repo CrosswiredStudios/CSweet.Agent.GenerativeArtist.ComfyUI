@@ -1,18 +1,20 @@
 # Generative Artist — ComfyUI Specialist
 
+[Version 1.7.1](releases/1.7.1.md) uses Agent SDK 5.66.0 to retry transient lease renewal failures within the confirmed lease.
+
 Kai Nakoa creates and edits images and videos through connected media providers and specializes in local ComfyUI workflows.
 
 | Setting | Value |
 | --- | --- |
 | Agent ID | `com.csweet.generative-artist` |
-| Agent version | `1.7.0` |
+| Agent version | `1.7.1` |
 | Role | `artist` (core artist family; also fills `game-artist` seats) |
 | Specializations | `generative-media`, `image-generation`, `video-generation`, `comfyui` |
 | Capabilities | `generative-art.create.v1`, `generative-art.result.v1`, `generative-art.storyboard.v1`, `work.execution.run` |
 | Requires a project | No |
 | Default activation | `OnDemand` |
 | Web access | `None` |
-| SDK | `CSweet.Agent.SDK` 5.55.0 |
+| SDK | `CSweet.Agent.SDK` 5.66.0 |
 
 ## What it does
 

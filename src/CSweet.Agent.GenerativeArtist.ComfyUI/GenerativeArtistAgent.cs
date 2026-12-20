@@ -14,7 +14,7 @@ public sealed partial class GenerativeArtistAgent : CSweetAgentBase
     public const string CreateCapability = "generative-art.create.v1";
     public const string ResultCapability = "generative-art.result.v1";
     public const string Id = "com.csweet.generative-artist";
-    public const string AgentVersion = "1.7.0";
+    public const string AgentVersion = "1.7.1";
 
     private static readonly JsonSerializerOptions Web = new(JsonSerializerDefaults.Web)
     {
