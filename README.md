@@ -1,5 +1,7 @@
 # Generative Artist — ComfyUI Specialist
 
+[Version 1.9.0](releases/1.9.0.md) uses SDK 5.80.0 for shared ticket discussions and recovery within existing permissions.
+
 [Version 1.7.1](releases/1.7.1.md) uses Agent SDK 5.66.0 to retry transient lease renewal failures within the confirmed lease.
 
 Kai Nakoa creates and edits images and videos through connected media providers and specializes in local ComfyUI workflows.
